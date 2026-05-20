@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Page Title</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+      }
+    </style>
+
+    <!-- Point to SLDS stylesheet -->
+    <link
+      rel="stylesheet"
+      href="/1/asset/immutable/s/17768854186317736/public/slds/styles/salesforce-lightning-design-system.css"
+    />
+
+    <!-- Point to SLDS+ stylesheet -->
+    <link rel="stylesheet" href="/1/asset/immutable/s/17785739193247862/public/assets/slds-plus.css" />
+  </head>
+
+  <!-- To enable dark mode, add class="slds-color-scheme--dark" to the <body> -->
+  <body>
+    <div
+      id="lwr-boot-fallback"
+      style="
+        padding: 1rem 1.25rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 0.875rem;
+        color: #032d60;
+        background: #fff;
+        border-bottom: 1px solid #dddbda;
+      "
+    >
+      <p style="margin: 0 0 0.5rem"><strong>Loading prototype…</strong></p>
+      <p style="margin: 0 0 0.35rem">
+        If this message stays, open DevTools (F12) → <strong>Console</strong> and fix any red errors.
+      </p>
+      <p style="margin: 0">
+        Open
+        <a id="lwr-boot-link" href="#">this page with hash routing</a>
+        (port <strong id="lwr-boot-port"></strong> must match your terminal).
+      </p>
+    </div>
+    <main-app></main-app>
+    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/main/configuration/ci/-%2F-/s/4b5e5b2c041c21e8f05050c9685d4ce3/config.js"></script>
+<script type="module" src="/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fmain%2Fmodule%2Fesm%2Fv%2F0_18_1/s/sha256-GBZHr4LK9Z-9rRxVLUovwSCTavgEk1UBll8yyVum4Ts/bundle_@lwrjs_app-service_main_module_esm.js"></script>
+<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/main%2Fapp%2Fv%2F0_0_1/s/sha256-5MFGaSu3lgPYoLSD0I4MYJmfcOsWskIdsIalDwa7d7U/bundle_main_app.js" />
+    <script>
+      (function () {
+        var port = location.port || (location.protocol === "https:" ? "443" : "80");
+        var portEl = document.getElementById("lwr-boot-port");
+        var linkEl = document.getElementById("lwr-boot-link");
+        if (portEl) portEl.textContent = port;
+        if (linkEl) {
+          linkEl.href =
+            location.protocol + "//" + location.hostname + (location.port ? ":" + location.port : "") + "/#/home";
+        }
+        function hideFallback() {
+          var el = document.getElementById("lwr-boot-fallback");
+          if (el) el.remove();
+        }
+        if (window.customElements) {
+          customElements.whenDefined("main-app").then(function () {
+            requestAnimationFrame(hideFallback);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
